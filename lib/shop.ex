@@ -50,7 +50,7 @@ defmodule Shop do
   @spec accounts() :: result()
   def accounts, do: read(:accounts, [])
 
-  @doc "지금 있는 판매자·카테고리 이름 (자동 완성용)"
+  @doc "판매자 및 카테고리 이름 (자동 완성용)"
   @spec catalog_names() :: result()
   def catalog_names, do: read(:catalog_names, [])
 
@@ -58,15 +58,15 @@ defmodule Shop do
   @spec orders() :: result()
   def orders, do: read(:orders, [])
 
-  @doc "가입: 계정 id를 돌려준다"
+  @doc "가입"
   @spec sign_up(String.t()) :: outcome()
   def sign_up(nickname), do: write(:sign_up, [nickname])
 
-  @doc "탈퇴: 행은 남기고 closed_at을 찍는다"
+  @doc "탈퇴"
   @spec close_account(integer()) :: outcome()
   def close_account(account_id), do: write(:close_account, [account_id])
 
-  @doc "상품 등록 (판매자·카테고리는 이름으로, 없으면 새로 만든다)"
+  @doc "상품 등록"
   @spec register_product(String.t(), String.t(), String.t(), integer(), integer()) :: outcome()
   def register_product(seller, category, name, price, stock),
     do: write(:register_product, [seller, category, name, price, stock])
@@ -76,7 +76,7 @@ defmodule Shop do
   def add_wish(nickname, product_id),
     do: write(:add_wish, [nickname, product_id], "account_closed")
 
-  @doc "주문하기: 항목은 `{상품 id, 수량}` 목록, 결제 수단은 card·transfer·easy_pay"
+  @doc "주문하기"
   @spec place_order(String.t(), [{integer(), integer()}], String.t()) :: outcome()
   def place_order(nickname, items, method) do
     items =
