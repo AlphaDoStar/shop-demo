@@ -1,0 +1,40 @@
+<Layouts.app current={nil}>
+  <section class="title">
+    <h1>쇼핑몰 DB</h1>
+    <p class="lead">데이터베이스 기말 프로젝트</p>
+  </section>
+
+  <ol class="index">
+    <li>
+      <a href={~p"/products"}><span class="tag">Q1</span>상품 검색</a>
+      <span>카테고리·판매자·상품명으로 상품의 가격, 재고, 찜 수를 검색합니다.</span>
+    </li>
+    <li>
+      <a href={~p"/account-orders"}><span class="tag">Q2</span>계정별 주문 상세</a>
+      <span>선택한 계정의 주문을 상품별로 나열하고 주문 총액과 상태를 확인합니다.</span>
+    </li>
+    <li>
+      <a href={~p"/sales"}><span class="tag">Q3</span>기간별 매출 TOP N</a>
+      <span>특정 기간 내에 승인된 결제들을 대상으로 판매자와 상품 매출 순위를 확인합니다.</span>
+    </li>
+    <li>
+      <a href={~p"/unshipped"}><span class="tag">Q4</span>결제 완료 후 미배송 주문</a>
+      <span>결제가 완료되었으나 아직 발송되지 않은 주문과 기다린 일수를 확인합니다.</span>
+    </li>
+  </ol>
+
+  <ol class="index">
+    <li>
+      <a href={~p"/manage/members"}><span class="tag">관리</span>회원</a>
+      <span>회원 가입과 탈퇴를 수행합니다. 탈퇴한 회원의 주문 기록은 그대로 남습니다.</span>
+    </li>
+    <li>
+      <a href={~p"/manage/catalog"}><span class="tag">관리</span>상품</a>
+      <span>새로운 상품을 등록하고 계정을 선택하여 해당 상품을 위시리스트에 등록합니다.</span>
+    </li>
+    <li>
+      <a href={~p"/manage/orders"}><span class="tag">관리</span>주문</a>
+      <span>주문을 등록하고 결제 승인 → 배송 준비 → 발송 → 배송 완료, 또는 취소·반품으로 상태를 변경합니다.</span>
+    </li>
+  </ol>
+</Layouts.app>

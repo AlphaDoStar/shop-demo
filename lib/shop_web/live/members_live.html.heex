@@ -1,0 +1,30 @@
+<Layouts.app current={:members} flash={@flash}>
+  <section class="title">
+    <span class="tag">관리</span>
+    <h1>회원</h1>
+  </section>
+
+  <section class="panel">
+    <h2>가입</h2>
+    <form id="sign-up" phx-submit="sign_up" class="search">
+      <.field name="nickname" label="닉네임" />
+      <button type="submit">가입</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>계정</h2>
+    <.result_table table={@accounts}>
+      <:action :let={account}>
+        <button
+          :if={account["_open"]}
+          phx-click="close_account"
+          phx-value-account_id={account["account_id"]}
+          class="small"
+        >
+          탈퇴
+        </button>
+      </:action>
+    </.result_table>
+  </section>
+</Layouts.app>

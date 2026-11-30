@@ -1,0 +1,81 @@
+<Layouts.app current={:orders} flash={@flash}>
+  <section class="title">
+    <span class="tag">관리</span>
+    <h1>주문</h1>
+  </section>
+
+  <section class="panel">
+    <h2>주문하기</h2>
+    <form id="place-order" phx-submit="place_order" class="order-form">
+      <div class="search">
+        <.field name="nickname" label="닉네임" list={@nicknames} />
+        <.field name="method" label="결제 수단" options={payment_methods()} />
+      </div>
+      <div :for={i <- 0..2} class="search">
+        <.field
+          name={"items[#{i}][product_id]"}
+          label={"상품 #{i + 1}"}
+          options={@product_options}
+          class="wide"
+        />
+        <.field
+          name={"items[#{i}][quantity]"}
+          label="수량"
+          type="number"
+          value="1"
+          class="narrow"
+        />
+      </div>
+      <div><button type="submit">주문</button></div>
+    </form>
+    <p class="note">주문하면 결제 대기 상태로 전환되며, 이후 단계는 아래 목록의 버튼으로 진행할 수 있습니다.</p>
+  </section>
+
+  <section class="panel">
+    <h2>주문 목록</h2>
+    <.result_table table={@orders}>
+      <:action :let={order}>
+        <div class="acts">
+          <button
+            :if={order["_step"] == "pending"}
+            phx-click="approve_payment"
+            phx-value-order_id={order["order_id"]}
+            class="small"
+          >
+            결제 승인
+          </button>
+
+          <form :if={order["_step"] == "paid"} phx-submit="prepare_shipment" class="inline">
+            <input type="hidden" name="order_id" value={order["order_id"]} />
+            <input name="address" placeholder="받는 주소" aria-label="받는 주소" />
+            <button type="submit" class="small">배송 준비</button>
+          </form>
+
+          <form :if={order["_step"] == "preparing"} phx-submit="ship_order" class="inline">
+            <input type="hidden" name="order_id" value={order["order_id"]} />
+            <input name="tracking_no" placeholder="송장 번호" aria-label="송장 번호" />
+            <button type="submit" class="small">발송</button>
+          </form>
+
+          <button
+            :if={order["_step"] == "shipped"}
+            phx-click="deliver_order"
+            phx-value-order_id={order["order_id"]}
+            class="small"
+          >
+            배송 완료
+          </button>
+
+          <button
+            :if={order["_step"] != "closed"}
+            phx-click="cancel_order"
+            phx-value-order_id={order["order_id"]}
+            class="small quiet"
+          >
+            {if order["_step"] in ["shipped", "delivered"], do: "반품", else: "취소"}
+          </button>
+        </div>
+      </:action>
+    </.result_table>
+  </section>
+</Layouts.app>

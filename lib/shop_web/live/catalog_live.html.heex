@@ -1,0 +1,41 @@
+<Layouts.app current={:catalog} flash={@flash}>
+  <section class="title">
+    <span class="tag">관리</span>
+    <h1>상품</h1>
+  </section>
+
+  <div class="forms">
+    <section class="panel">
+      <h2>상품 등록</h2>
+      <form id="register-product" phx-submit="register_product" class="search">
+        <.field name="seller" label="판매자" list={@sellers} />
+        <.field name="category" label="카테고리" list={@categories} />
+        <.field name="name" label="상품명" />
+        <.field name="price" label="가격 (원)" type="number" class="narrow" />
+        <.field name="stock" label="재고" type="number" value="10" class="narrow" />
+        <button type="submit">등록</button>
+      </form>
+      <p class="note">판매자와 카테고리를 새롭게 등록할 수도 있습니다.</p>
+    </section>
+
+    <section class="panel">
+      <h2>찜하기</h2>
+      <form
+        :if={@product_options != []}
+        id="add-wish"
+        phx-submit="add_wish"
+        class="search"
+      >
+        <.field name="nickname" label="닉네임" list={@nicknames} />
+        <.field name="product_id" label="상품" options={@product_options} />
+        <button type="submit">찜</button>
+      </form>
+      <p :if={@product_options == []} class="note">상품을 먼저 등록해 주세요.</p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>상품</h2>
+    <.result_table table={@products} />
+  </section>
+</Layouts.app>

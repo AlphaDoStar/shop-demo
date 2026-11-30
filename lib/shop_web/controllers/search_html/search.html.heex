@@ -1,0 +1,17 @@
+<Layouts.app current={@current}>
+  <section class="title">
+    <span class="tag">{@query}</span>
+    <h1>{@title}</h1>
+  </section>
+
+  <form :if={@fields != []} method="get" class="search">
+    <div :for={f <- @fields} class="field">
+      <label for={f.name}>{f.label}</label>
+      <input id={f.name} name={f.name} value={f.value} type={f.type} />
+    </div>
+    <button type="submit">검색</button>
+  </form>
+
+  <p :if={@error} class="error">{@error}</p>
+  <.result_table :if={@table} table={@table} />
+</Layouts.app>
